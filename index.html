@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Snippet Studio · Карточки кода в PNG</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="logo"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6L2 12 8 18 M16 6L22 12 16 18 M14 3L10 21" /></svg></span
+          >Snippet Studio
+        </div>
+        <small>Локальный режим</small>
+      </header>
+      <h1>Карточки кода в PNG</h1>
+      <p>Вставьте код, выберите тему и подготовьте иллюстрацию для статьи или презентации.</p>
+      <div id="alert" role="alert"></div>
+      <div class="pair">
+        <section>
+          <div class="line">
+            <h2>Исходный код</h2>
+            <select id="lang" aria-label="Язык">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="xml">HTML / XML</option>
+              <option value="css">CSS</option>
+              <option value="json">JSON</option>
+              <option value="sql">SQL</option>
+            </select>
+          </div>
+          <textarea aria-label="Код" id="source" rows="12" spellcheck="false"></textarea
+          ><label>Заголовок<input id="title" maxlength="40" value="catalog.js" /></label>
+          <div class="line">
+            <label
+              >Тема<select id="theme">
+                <option value="night">Индиго</option>
+                <option value="day">Светлая</option>
+                <option value="forest">Хвоя</option>
+              </select></label
+            ><label><input id="numbers" type="checkbox" checked />Номера строк</label>
+          </div>
+        </section>
+        <section>
+          <div class="line">
+            <h2>Предпросмотр</h2>
+            <strong class="note" id="size"></strong>
+          </div>
+          <div class="stage"><canvas aria-label="Карточка с кодом"></canvas></div>
+          <div class="line">
+            <small>Масштаб экспорта ×2</small><button id="save">Скачать PNG</button>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span
+          >На базе
+          <a href="https://github.com/highlightjs/highlight.js">highlightjs/highlight.js</a></span
+        ><a href="https://github.com/mirikk007/highlight-snippet-studio">Код и инструкция ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/highlighter.js"></script>
+    <script src="extension.js"></script>
+    <script src="helpers.js"></script>
+  </body>
+</html>
